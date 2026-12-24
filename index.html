@@ -526,5 +526,5 @@
             }
         };
     </script>
-</body>
+<script>(()=>{const cards=[...document.querySelectorAll('.card')];if(!cards.length)return;const area=document.createElement('section');area.style.cssText='position:sticky;top:0;z-index:10;background:#f8f9fa;padding:12px;border-radius:12px;box-shadow:0 4px 16px #0002';const input=document.createElement('input');input.type='search';input.placeholder='Search portfolio media';input.setAttribute('aria-label','Search portfolio media');input.style.cssText='width:100%;padding:12px;font:inherit;border:1px solid #8895a3;border-radius:8px';const count=document.createElement('p');count.setAttribute('role','status');area.append(input,count);document.querySelector('.container').prepend(area);function filter(){const q=input.value.trim().toLowerCase();let n=0;for(const c of cards){const show=!q||c.textContent.toLowerCase().includes(q);c.style.display=show?'':'none';if(show)n++}count.textContent=n+' matching items'}input.addEventListener('input',filter);filter()})();</script></body>
 </html>
