@@ -134,7 +134,7 @@
     </style>
 <meta name="description" content="The Real Established Portal creative media and technology portfolio.">
 <style>@media(max-width:480px){body{margin:12px}.grid{grid-template-columns:minmax(0,1fr)}.social-links{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}a:focus-visible,button:focus-visible{outline:3px solid #245ac6;outline-offset:4px}</style>
-</head>
+<style>.close-btn{background:#18212b;border:1px solid #fff8;border-radius:12px;z-index:2;min-width:48px;min-height:48px}a:focus-visible,img:focus-visible,button:focus-visible{outline:3px solid #0077b6;outline-offset:3px}.card{content-visibility:auto;contain-intrinsic-size:auto 310px}@media(prefers-reduced-motion:reduce){.card,.social-link{transition:none}}</style></head>
 <body>
     <div class="container">
         <!-- Bio Section -->
@@ -471,8 +471,8 @@
         </div>
 
         <!-- Lightbox -->
-        <div class="lightbox" id="lightbox">
-            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+            <button type="button" class="close-btn" aria-label="Close media viewer" onclick="closeLightbox()">&times;</button>
             <img class="lightbox-content" id="lightbox-image">
             <video class="lightbox-content" id="lightbox-video" controls></video>
         </div>
@@ -496,6 +496,7 @@
             }
             
             lightbox.style.display = 'block';
+            lightbox.querySelector('button').focus();
         }
 
         function closeLightbox() {
@@ -506,14 +507,17 @@
         }
 
         // Add click handlers to all media
-        document.querySelectorAll('img, video').forEach(media => {
+        document.querySelectorAll('.card img, .card video').forEach(media => {
+            if(media.tagName==='IMG'){media.loading='lazy';media.decoding='async';media.tabIndex=0;media.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(media.currentSrc||media.src,false)}})}else{media.preload='metadata';}
             media.addEventListener('click', function(e) {
                 e.stopPropagation();
                 const isVideo = this.tagName.toLowerCase() === 'video';
+                if(isVideo)return;
                 openLightbox(this.currentSrc || this.src, isVideo);
             });
         });
 
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('lightbox').style.display==='block')closeLightbox()});
         // Close lightbox on outside click
         window.onclick = function(event) {
             const lightbox = document.getElementById('lightbox');
